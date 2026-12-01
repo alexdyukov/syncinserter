@@ -31,12 +31,12 @@ func prepareCockroachDB(t test) (*pgxpool.Pool, func(), error) {
 		_ = container.Terminate(context.Background())
 	}
 
-	connConfig, err := container.ConnectionConfig(t.Context())
+	connString, err := container.ConnectionString(t.Context())
 	if err != nil {
 		return nil, cleanup, err
 	}
 
-	config, err := pgxpool.ParseConfig(connConfig.ConnString())
+	config, err := pgxpool.ParseConfig(connString)
 	if err != nil {
 		return nil, cleanup, err
 	}
